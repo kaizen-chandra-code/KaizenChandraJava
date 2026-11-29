@@ -37,11 +37,6 @@ The original question numbering, category allocation, and ten-section answer for
 
 # **Q011. Why does Arrays.asList allow set but reject add and remove?**
 
-**Category:** List Internals and Gotchas\
-**Difficulty:** Intermediate\
-**Interview type:** Code Output / API Contract / Internal Implementation\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 Arrays.asList returns a fixed-size List backed by the original array. It does not return a regular java.util.ArrayList. Instead, OpenJDK uses an internal Arrays.ArrayList implementation that delegates element storage to the supplied array.
@@ -56,7 +51,7 @@ If independent, resizable storage is required, create a new ArrayList from Array
 
 The common misconception is that the following statement creates a normal, resizable ArrayList:
 
-```
+```java
 List<String> names = Arrays.asList("Java", "Go");
 ```
 
@@ -75,7 +70,7 @@ A fixed-size collection is not necessarily an unmodifiable collection.
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.Arrays;
 import java.util.List;
 
@@ -114,7 +109,7 @@ The precise exception stack trace is implementation-dependent.
 
 ### **Solution A: Independent mutable list**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -150,7 +145,7 @@ Array: [Java, Go, Python]
 
 ### **Solution B: Unmodifiable snapshot**
 
-```
+```java
 List<String> snapshot =
         List.copyOf(Arrays.asList(languages));
 ```
@@ -161,7 +156,15 @@ This prevents structural changes and element replacement through the returned li
 
 Arrays.asList shares the supplied array, whereas constructing a new ArrayList copies its element references into independent storage.
 
-\#chatgpt-mermaid-\_r_ccl\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_ccl\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ccl\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ccl\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_ccl\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_ccl\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_ccl\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_ccl\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_ccl\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_ccl\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ccl\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ccl\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_ccl\_ p{margin:0;}#chatgpt-mermaid-\_r_ccl\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_ccl\_ .label text,#chatgpt-mermaid-\_r_ccl\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ .node rect,#chatgpt-mermaid-\_r_ccl\_ .node circle,#chatgpt-mermaid-\_r_ccl\_ .node ellipse,#chatgpt-mermaid-\_r_ccl\_ .node polygon,#chatgpt-mermaid-\_r_ccl\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .rough-node .label text,#chatgpt-mermaid-\_r_ccl\_ .node .label text,#chatgpt-mermaid-\_r_ccl\_ .image-shape .label,#chatgpt-mermaid-\_r_ccl\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_ccl\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .rough-node .label,#chatgpt-mermaid-\_r_ccl\_ .node .label,#chatgpt-mermaid-\_r_ccl\_ .image-shape .label,#chatgpt-mermaid-\_r_ccl\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_ccl\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_ccl\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ccl\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ccl\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_ccl\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_ccl\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ccl\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ccl\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_ccl\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_ccl\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ccl\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_ccl\_ .icon-shape,#chatgpt-mermaid-\_r_ccl\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_ccl\_ .icon-shape p,#chatgpt-mermaid-\_r_ccl\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_ccl\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_ccl\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ccl\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_ccl\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_ccl\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_ccl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_ccl\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_ccl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_ccl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ccl\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_ccl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ccl\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_ccl\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_ccl\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_ccl\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_ccl\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .node rect,#chatgpt-mermaid-\_r_ccl\_ .node circle,#chatgpt-mermaid-\_r_ccl\_ .node ellipse,#chatgpt-mermaid-\_r_ccl\_ .node polygon,#chatgpt-mermaid-\_r_ccl\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_ccl\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_ccl\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_ccl\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_ccl\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_ccl\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Original String arrayJava, Go, PythonArrays.asList viewnew ArrayList(view)Independent backing arrayJava, Go, Pythonview\.set(0, Kotlin)copy.add(Scala)
+```mermaid
+flowchart TD
+    array["Original String array<br/>Java, Go, Python"]
+    view["Arrays.asList view"] -->|Backed by| array
+    view --> copy["new ArrayList(view)"]
+    copy --> storage["Independent backing array<br/>Java, Go, Python"]
+    setValue["view.set(0, Kotlin)"] -->|Updates original storage| array
+    append["copy.add(Scala)"] -->|Changes copy only| storage
+```
 
 Changing a reference in the independent list does not replace the corresponding reference in the original array.
 
@@ -171,7 +174,7 @@ However, both containers can still reference the same mutable objects.
 
 A simplified representation of the OpenJDK internal implementation is:
 
-```
+```java
 // Illustrative representation, not complete JDK source
 
 private static class ArrayList<E>
@@ -240,11 +243,6 @@ Yes. Null elements are permitted when the supplied array supports them. List.of 
 
 # **Q012. Why does Arrays.asList on an int array produce a list containing one element?**
 
-**Category:** List Internals and Gotchas\
-**Difficulty:** Intermediate\
-**Interview type:** Code Output / Generics / Varargs\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 Arrays.asList is a generic varargs method with the signature `List<T> asList(T... a)`. Java generic type parameters cannot directly represent primitive types such as int.
@@ -261,7 +259,7 @@ To convert an int array into a List of Integer, use Arrays.stream, boxed, and an
 
 These two arrays behave differently when passed to Arrays.asList.
 
-```
+```java
 int[] primitive = {10, 20, 30};
 
 Integer[] wrapper = {10, 20, 30};
@@ -276,7 +274,7 @@ Integer[] wrapper = {10, 20, 30};
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.Arrays;
 import java.util.List;
 
@@ -314,7 +312,7 @@ The returned list contains the entire int array as its only element.
 
 The following assignment does not compile:
 
-```
+```java
 List<Integer> numbers =
         Arrays.asList(new int[]{10, 20, 30});
 ```
@@ -325,7 +323,7 @@ The compiler cannot reconcile the required Integer element type with the supplie
 
 ### **Solution A: Streams and boxing**
 
-```
+```java
 import java.util.Arrays;
 import java.util.List;
 
@@ -358,7 +356,7 @@ Stream.toList, introduced in Java 16, returns an unmodifiable list.
 
 ### **Solution B: Explicitly mutable result**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -391,7 +389,7 @@ public class MutablePrimitiveArraySolution {
 
 ### **Solution C: Avoid stream overhead when appropriate**
 
-```
+```java
 List<Integer> list = new ArrayList<>(numbers.length);
 
 for (int number : numbers) {
@@ -403,11 +401,22 @@ for (int number : numbers) {
 
 Arrays.stream(int[]) creates an IntStream. The boxed operation converts individual primitive int values into Integer references.
 
-\#chatgpt-mermaid-\_r_ceb\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_ceb\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ceb\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ceb\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_ceb\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_ceb\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_ceb\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_ceb\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_ceb\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_ceb\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ceb\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ceb\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_ceb\_ p{margin:0;}#chatgpt-mermaid-\_r_ceb\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_ceb\_ .label text,#chatgpt-mermaid-\_r_ceb\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ .node rect,#chatgpt-mermaid-\_r_ceb\_ .node circle,#chatgpt-mermaid-\_r_ceb\_ .node ellipse,#chatgpt-mermaid-\_r_ceb\_ .node polygon,#chatgpt-mermaid-\_r_ceb\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .rough-node .label text,#chatgpt-mermaid-\_r_ceb\_ .node .label text,#chatgpt-mermaid-\_r_ceb\_ .image-shape .label,#chatgpt-mermaid-\_r_ceb\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_ceb\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .rough-node .label,#chatgpt-mermaid-\_r_ceb\_ .node .label,#chatgpt-mermaid-\_r_ceb\_ .image-shape .label,#chatgpt-mermaid-\_r_ceb\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_ceb\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_ceb\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ceb\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ceb\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_ceb\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_ceb\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ceb\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ceb\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_ceb\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_ceb\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ceb\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_ceb\_ .icon-shape,#chatgpt-mermaid-\_r_ceb\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_ceb\_ .icon-shape p,#chatgpt-mermaid-\_r_ceb\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_ceb\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_ceb\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ceb\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_ceb\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_ceb\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_ceb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_ceb\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_ceb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_ceb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ceb\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_ceb\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ceb\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_ceb\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_ceb\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_ceb\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_ceb\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .node rect,#chatgpt-mermaid-\_r_ceb\_ .node circle,#chatgpt-mermaid-\_r_ceb\_ .node ellipse,#chatgpt-mermaid-\_r_ceb\_ .node polygon,#chatgpt-mermaid-\_r_ceb\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_ceb\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_ceb\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_ceb\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_ceb\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_ceb\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}int array: 10, 20, 30Arrays.asList(array)T inferred as int arrayList of int arraysSize = 1Arrays.stream(array)IntStreamboxed()Stream of IntegertoList()Size = 3
+```mermaid
+flowchart TD
+    array["int array: 10, 20, 30"]
+    array --> asList["Arrays.asList(array)"]
+    asList --> inferred["T inferred as int array"]
+    inferred --> arrayList["List of int arrays<br/>Size = 1"]
+    array --> asStream["Arrays.stream(array)"]
+    asStream --> primitive["IntStream"]
+    primitive --> boxed["boxed()"]
+    boxed --> wrappers["Stream of Integer"]
+    wrappers --> list["toList()<br/>Size = 3"]
+```
 
 The conceptual varargs translation for the problematic example is:
 
-```
+```java
 int[] numbers = {10, 20, 30};
 
 int[][] varargs = new int[][]{numbers};
@@ -442,7 +451,7 @@ For large numerical datasets, keeping values in primitive arrays or primitive st
 
 For example:
 
-```
+```java
 long sum = Arrays.stream(numbers)
         .asLongStream()
         .sum();
@@ -465,11 +474,6 @@ Yes. Although int is primitive, int[] is a reference type and can be used as a g
 **Autoboxing converts individual primitive values, not entire primitive arrays.**
 
 # **Q013. Why can List.of reject elements accepted by ArrayList?**
-
-**Category:** List Internals and Gotchas\
-**Difficulty:** Intermediate\
-**Interview type:** API Contract / Runtime Exception / Immutability\
-**Java version:** Java 9+; List.copyOf requires Java 10+
 
 ## **1. Interview-style answer — 60 seconds**
 
@@ -500,7 +504,7 @@ It is a different API with a different behavioral contract.
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -535,7 +539,7 @@ The failure occurs during List.of construction.
 
 A separate mutation failure is:
 
-```
+```java
 List<String> languages = List.of("Java", "Go");
 
 languages.set(0, "Kotlin");
@@ -549,7 +553,7 @@ java.lang.UnsupportedOperationException
 
 ### **Solution A: Preserve legitimate null elements**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -578,7 +582,7 @@ public class NullableListSolution {
 
 ### **Solution B: Unmodifiable snapshot allowing nulls**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -613,7 +617,7 @@ public class NullableSnapshotSolution {
 
 ### **Solution C: Normalize nulls when the domain permits it**
 
-```
+```java
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -650,7 +654,14 @@ The solutions distinguish three different requirements:
 - Unmodifiable snapshot allowing nulls.
 - Unmodifiable collection containing only non-null elements.
 
-\#chatgpt-mermaid-\_r_cg9\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cg9\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cg9\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cg9\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cg9\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cg9\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cg9\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cg9\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cg9\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cg9\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cg9\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cg9\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cg9\_ p{margin:0;}#chatgpt-mermaid-\_r_cg9\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cg9\_ .label text,#chatgpt-mermaid-\_r_cg9\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ .node rect,#chatgpt-mermaid-\_r_cg9\_ .node circle,#chatgpt-mermaid-\_r_cg9\_ .node ellipse,#chatgpt-mermaid-\_r_cg9\_ .node polygon,#chatgpt-mermaid-\_r_cg9\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .rough-node .label text,#chatgpt-mermaid-\_r_cg9\_ .node .label text,#chatgpt-mermaid-\_r_cg9\_ .image-shape .label,#chatgpt-mermaid-\_r_cg9\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cg9\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .rough-node .label,#chatgpt-mermaid-\_r_cg9\_ .node .label,#chatgpt-mermaid-\_r_cg9\_ .image-shape .label,#chatgpt-mermaid-\_r_cg9\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cg9\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cg9\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cg9\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cg9\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cg9\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cg9\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cg9\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cg9\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cg9\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cg9\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cg9\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cg9\_ .icon-shape,#chatgpt-mermaid-\_r_cg9\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cg9\_ .icon-shape p,#chatgpt-mermaid-\_r_cg9\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cg9\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cg9\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cg9\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cg9\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cg9\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cg9\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cg9\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cg9\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cg9\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cg9\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cg9\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cg9\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cg9\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cg9\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cg9\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cg9\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .node rect,#chatgpt-mermaid-\_r_cg9\_ .node circle,#chatgpt-mermaid-\_r_cg9\_ .node ellipse,#chatgpt-mermaid-\_r_cg9\_ .node polygon,#chatgpt-mermaid-\_r_cg9\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cg9\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cg9\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cg9\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cg9\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cg9\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Collection constructionMutation required?ArrayListNull elements required?Unmodifiable defensive copyList.of or List.copyOfYesNoYesNo
+```mermaid
+flowchart TD
+    start["Collection construction"] --> mutate{"Mutation required?"}
+    mutate -->|Yes| mutableList["ArrayList"]
+    mutate -->|No| allowNull{"Null elements required?"}
+    allowNull -->|Yes| defensiveCopy["Unmodifiable defensive copy"]
+    allowNull -->|No| factory["List.of or List.copyOf"]
+```
 
 Collections.unmodifiableList alone creates a view. Wrapping a newly constructed ArrayList ensures that the original collection's structural changes do not affect the returned snapshot.
 
@@ -692,11 +703,6 @@ No. Stream.toList can retain null elements while returning an unmodifiable list.
 
 # **Q014. Why can modifying a parent list invalidate its subList?**
 
-**Category:** List Internals and Gotchas\
-**Difficulty:** Advanced\
-**Interview type:** Debugging / Backed Views / Internal Implementation\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 List.subList returns a view over a range of the original list rather than creating an independent collection. Changes made through the sublist are reflected in the parent list, and supported nonstructural changes to the parent are visible through the view.
@@ -711,19 +717,25 @@ If independent ownership is required, create a new ArrayList from the sublist. I
 
 The common misconception is that subList creates a new list containing copied elements.
 
-```
+```java
 List<String> page = original.subList(1, 3);
 ```
 
 Instead, it creates a backed view over the specified range.
 
-\#chatgpt-mermaid-\_r_cgl\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cgl\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cgl\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cgl\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cgl\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cgl\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cgl\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cgl\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cgl\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cgl\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cgl\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cgl\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cgl\_ p{margin:0;}#chatgpt-mermaid-\_r_cgl\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cgl\_ .label text,#chatgpt-mermaid-\_r_cgl\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ .node rect,#chatgpt-mermaid-\_r_cgl\_ .node circle,#chatgpt-mermaid-\_r_cgl\_ .node ellipse,#chatgpt-mermaid-\_r_cgl\_ .node polygon,#chatgpt-mermaid-\_r_cgl\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .rough-node .label text,#chatgpt-mermaid-\_r_cgl\_ .node .label text,#chatgpt-mermaid-\_r_cgl\_ .image-shape .label,#chatgpt-mermaid-\_r_cgl\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cgl\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .rough-node .label,#chatgpt-mermaid-\_r_cgl\_ .node .label,#chatgpt-mermaid-\_r_cgl\_ .image-shape .label,#chatgpt-mermaid-\_r_cgl\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cgl\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cgl\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cgl\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cgl\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cgl\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cgl\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cgl\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cgl\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cgl\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cgl\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cgl\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cgl\_ .icon-shape,#chatgpt-mermaid-\_r_cgl\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cgl\_ .icon-shape p,#chatgpt-mermaid-\_r_cgl\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cgl\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cgl\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cgl\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cgl\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cgl\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cgl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cgl\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cgl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cgl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cgl\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cgl\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cgl\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cgl\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cgl\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cgl\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cgl\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .node rect,#chatgpt-mermaid-\_r_cgl\_ .node circle,#chatgpt-mermaid-\_r_cgl\_ .node ellipse,#chatgpt-mermaid-\_r_cgl\_ .node polygon,#chatgpt-mermaid-\_r_cgl\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cgl\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cgl\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cgl\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cgl\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cgl\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Parent ArrayListIndex 0: AIndex 1: BIndex 2: CIndex 3: DsubList(1, 3)new ArrayList(subList)Independent storage: B, C
+```mermaid
+flowchart TD
+    parent["Parent ArrayList<br/>Index 0: A<br/>Index 1: B<br/>Index 2: C<br/>Index 3: D"]
+    view["subList(1, 3)"] -->|Backed by indexes 1 and 2| parent
+    view --> copy["new ArrayList(subList)"]
+    copy --> storage["Independent storage: B, C"]
+```
 
 The range uses an inclusive starting index and an exclusive ending index.
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -768,7 +780,7 @@ The exception is an implementation-level detection mechanism.
 
 ### **Solution A: Independent range snapshot**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -802,7 +814,7 @@ Snapshot: [B, C, Y]
 
 ### **Solution B: Modify through the backed view**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -834,7 +846,7 @@ View: [C, X]
 
 ### **Solution C: Efficient range removal**
 
-```
+```java
 parent.subList(fromIndex, toIndex).clear();
 ```
 
@@ -846,7 +858,20 @@ The independent snapshot copies the element references into separate storage, re
 
 The backed-view solution works because structural modifications are routed through the view, allowing the implementation to update its range and modification-tracking information.
 
-Parent ArrayListSubListCallerParent ArrayListSubListCaller#chatgpt-mermaid-\_r_chs\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_chs\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_chs\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_chs\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_chs\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_chs\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_chs\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_chs\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_chs\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_chs\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_chs\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_chs\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_chs\_ p{margin:0;}#chatgpt-mermaid-\_r_chs\_ .actor{stroke:rgb(31, 78, 148);fill:rgb(26, 40, 61);stroke-width:1;}#chatgpt-mermaid-\_r_chs\_ rect.actor.outer-path[data-look="neo"]{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ rect.note[data-look="neo"]{stroke:rgb(58, 132, 63);fill:rgba(255, 255, 255, 0.03137254901960784);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ text.actor>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_chs\_ .actor-line{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ .innerArc{stroke-width:1.5;stroke-dasharray:none;}#chatgpt-mermaid-\_r_chs\_ .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ [id$="-arrowhead"] path{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ .sequenceNumber{fill:rgba(0, 0, 0, 0.4980392157);}#chatgpt-mermaid-\_r_chs\_ [id$="-sequencenumber"]{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ [id$="-crosshead"] path{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_chs\_ .messageText{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_chs\_ .labelBox{stroke:rgba(255, 255, 255, 0.082);fill:rgba(24, 24, 24, 1);filter:none;}#chatgpt-mermaid-\_r_chs\_ .labelText,#chatgpt-mermaid-\_r_chs\_ .labelText>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_chs\_ .loopText,#chatgpt-mermaid-\_r_chs\_ .loopText>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_chs\_ .sectionTitle,#chatgpt-mermaid-\_r_chs\_ .sectionTitle>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_chs\_ .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:rgba(255, 255, 255, 0.082);fill:rgba(255, 255, 255, 0.082);}#chatgpt-mermaid-\_r_chs\_ .note{stroke:rgb(58, 132, 63);fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_chs\_ .noteText,#chatgpt-mermaid-\_r_chs\_ .noteText>tspan{fill:rgb(255, 255, 255);stroke:none;font-weight:normal;}#chatgpt-mermaid-\_r_chs\_ .activation0{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:hsla(0, 0%, 90%, 0.03137254901960784);}#chatgpt-mermaid-\_r_chs\_ .activation1{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:hsla(0, 0%, 90%, 0.03137254901960784);}#chatgpt-mermaid-\_r_chs\_ .activation2{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:hsla(0, 0%, 90%, 0.03137254901960784);}#chatgpt-mermaid-\_r_chs\_ .actorPopupMenu{position:absolute;}#chatgpt-mermaid-\_r_chs\_ .actorPopupMenuPanel{position:absolute;fill:rgb(26, 40, 61);box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#chatgpt-mermaid-\_r_chs\_ .actor-man circle,#chatgpt-mermaid-\_r_chs\_ line{fill:rgb(26, 40, 61);stroke-width:2px;}#chatgpt-mermaid-\_r_chs\_ g rect.rect{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_chs\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_chs\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_chs\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_chs\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_chs\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_chs\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_chs\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Parent modCount changessubList(1, 3)Backed viewadd(0, X)get(0)Check modification stateModification mismatchConcurrentModificationException
+```mermaid
+sequenceDiagram
+    participant Caller
+    participant Parent as Parent ArrayList
+    participant View as SubList
+    Caller->>Parent: subList(1, 3)
+    Parent-->>Caller: Backed view
+    Caller->>Parent: add(0, X)
+    Note over Parent: Parent modCount changes
+    Caller->>View: get(0)
+    View->>Parent: Check modification state
+    Parent-->>View: Modification mismatch
+    View-->>Caller: ConcurrentModificationException
+```
 
 This sequence describes the standard OpenJDK ArrayList implementation, not a universal List requirement.
 
@@ -854,7 +879,7 @@ This sequence describes the standard OpenJDK ArrayList implementation, not a uni
 
 A simplified representation of an OpenJDK ArrayList sublist is:
 
-```
+```java
 // Illustrative representation
 
 class SubList<E> {
@@ -873,7 +898,7 @@ class SubList<E> {
 
 Conceptually, indexed access performs:
 
-```
+```java
 checkForComodification();
 
 checkIndex(index);
@@ -900,7 +925,7 @@ Nested sublists can introduce additional bookkeeping proportional to their nesti
 
 A small sublist may retain a reference to a very large backing list.
 
-```
+```java
 List<byte[]> largeList = loadLargeDataset();
 
 List<byte[]> smallView = largeList.subList(0, 10);
@@ -912,7 +937,7 @@ The backing list can remain reachable through smallView.
 
 Creating an independent copy can eliminate that particular retention relationship:
 
-```
+```java
 List<byte[]> smallSnapshot =
         new ArrayList<>(smallView);
 ```
@@ -940,11 +965,6 @@ No. The wrapper prevents mutation through that wrapper but does not eliminate th
 **subList is a shared-storage view with a structural modification lifecycle, not an independent slice.**
 
 # **Q015. Why is ArrayList append amortized O(1), but an individual append may be O(n)?**
-
-**Category:** List Internals and Gotchas\
-**Difficulty:** Advanced\
-**Interview type:** Data Structures / Performance / Internal Implementation\
-**Java version:** Java 8+
 
 ## **1. Interview-style answer — 60 seconds**
 
@@ -979,7 +999,7 @@ The illustrated growth policy is an implementation example, not a contractual gu
 
 The following implementation demonstrates a poor dynamic-array growth strategy.
 
-```
+```java
 import java.util.Arrays;
 
 public class InefficientDynamicArray {
@@ -1050,7 +1070,7 @@ This is not how the standard ArrayList grows.
 
 ### **Solution A: Geometric growth**
 
-```
+```java
 import java.util.Arrays;
 
 public class EfficientDynamicArray {
@@ -1122,7 +1142,7 @@ This is an educational implementation. Production applications should normally u
 
 ### **Solution B: Pre-sized standard ArrayList**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1170,7 +1190,16 @@ And the amortized append cost is:
 
 This is an aggregate-method amortized analysis. It does not rely on a probability distribution.
 
-\#chatgpt-mermaid-\_r_cjo\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cjo\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cjo\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cjo\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cjo\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cjo\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cjo\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cjo\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cjo\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cjo\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cjo\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cjo\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cjo\_ p{margin:0;}#chatgpt-mermaid-\_r_cjo\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cjo\_ .label text,#chatgpt-mermaid-\_r_cjo\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ .node rect,#chatgpt-mermaid-\_r_cjo\_ .node circle,#chatgpt-mermaid-\_r_cjo\_ .node ellipse,#chatgpt-mermaid-\_r_cjo\_ .node polygon,#chatgpt-mermaid-\_r_cjo\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .rough-node .label text,#chatgpt-mermaid-\_r_cjo\_ .node .label text,#chatgpt-mermaid-\_r_cjo\_ .image-shape .label,#chatgpt-mermaid-\_r_cjo\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cjo\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .rough-node .label,#chatgpt-mermaid-\_r_cjo\_ .node .label,#chatgpt-mermaid-\_r_cjo\_ .image-shape .label,#chatgpt-mermaid-\_r_cjo\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cjo\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cjo\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cjo\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cjo\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cjo\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cjo\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cjo\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cjo\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cjo\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cjo\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cjo\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cjo\_ .icon-shape,#chatgpt-mermaid-\_r_cjo\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cjo\_ .icon-shape p,#chatgpt-mermaid-\_r_cjo\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cjo\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cjo\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cjo\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cjo\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cjo\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cjo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cjo\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cjo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cjo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cjo\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cjo\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cjo\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cjo\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cjo\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cjo\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cjo\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .node rect,#chatgpt-mermaid-\_r_cjo\_ .node circle,#chatgpt-mermaid-\_r_cjo\_ .node ellipse,#chatgpt-mermaid-\_r_cjo\_ .node polygon,#chatgpt-mermaid-\_r_cjo\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cjo\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cjo\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cjo\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cjo\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cjo\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Append elementSize equals capacity?Store referenceAllocate larger arrayCopy existing referencesIncrement logical sizeReturnNoYes
+```mermaid
+flowchart TD
+    append["Append element"] --> full{"Size equals capacity?"}
+    full -->|No| store["Store reference"]
+    full -->|Yes| grow["Allocate larger array"]
+    grow --> copy["Copy existing references"]
+    copy --> store
+    store --> increment["Increment logical size"]
+    increment --> done["Return"]
+```
 
 ## **7. Internal implementation and complexity**
 
@@ -1248,11 +1277,6 @@ No. Amortized analysis bounds the cost across an operation sequence without requ
 
 # **Q016. Why is LinkedList often slower than ArrayList despite O(1) node insertion?**
 
-**Category:** List Internals and Gotchas\
-**Difficulty:** Advanced\
-**Interview type:** Performance Engineering / Data Structure Selection\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 LinkedList provides constant-time insertion or removal once the target node or iterator position is already known. However, locating an arbitrary index requires traversing nodes, which takes O(n) time in the worst case.
@@ -1279,7 +1303,7 @@ Conceptual memory layout. ArrayList stores references contiguously; the referenc
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.LinkedList;
 import java.util.List;
 
@@ -1324,7 +1348,7 @@ No exact execution-time comparison can be inferred without benchmarking.
 
 When all insertions target the same logical region, retain a ListIterator.
 
-```
+```java
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ListIterator;
@@ -1363,7 +1387,7 @@ For this example, all inserted values are identical and both approaches produce 
 
 ### **Solution B: Bulk insertion using ArrayList**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -1401,7 +1425,15 @@ Bulk insertion avoids repeatedly shifting the same suffix.
 
 LinkedList's insertion advantage becomes useful when the target node is already known.
 
-\#chatgpt-mermaid-\_r_cl4\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cl4\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cl4\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cl4\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cl4\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cl4\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cl4\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cl4\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cl4\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cl4\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cl4\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cl4\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cl4\_ p{margin:0;}#chatgpt-mermaid-\_r_cl4\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cl4\_ .label text,#chatgpt-mermaid-\_r_cl4\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ .node rect,#chatgpt-mermaid-\_r_cl4\_ .node circle,#chatgpt-mermaid-\_r_cl4\_ .node ellipse,#chatgpt-mermaid-\_r_cl4\_ .node polygon,#chatgpt-mermaid-\_r_cl4\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .rough-node .label text,#chatgpt-mermaid-\_r_cl4\_ .node .label text,#chatgpt-mermaid-\_r_cl4\_ .image-shape .label,#chatgpt-mermaid-\_r_cl4\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cl4\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .rough-node .label,#chatgpt-mermaid-\_r_cl4\_ .node .label,#chatgpt-mermaid-\_r_cl4\_ .image-shape .label,#chatgpt-mermaid-\_r_cl4\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cl4\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cl4\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cl4\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cl4\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cl4\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cl4\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cl4\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cl4\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cl4\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cl4\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cl4\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cl4\_ .icon-shape,#chatgpt-mermaid-\_r_cl4\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cl4\_ .icon-shape p,#chatgpt-mermaid-\_r_cl4\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cl4\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cl4\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cl4\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cl4\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cl4\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cl4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cl4\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cl4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cl4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cl4\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cl4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cl4\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cl4\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cl4\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cl4\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cl4\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .node rect,#chatgpt-mermaid-\_r_cl4\_ .node circle,#chatgpt-mermaid-\_r_cl4\_ .node ellipse,#chatgpt-mermaid-\_r_cl4\_ .node polygon,#chatgpt-mermaid-\_r_cl4\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cl4\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cl4\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cl4\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cl4\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cl4\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Insert at arbitrary indexLocate nodeTraversal: O(n)Relink nodes: O(1)Total: O(n)Insert using positionedListIteratorKnown cursor positionRelink nodes: O(1)Total per insertion: O(1)
+```mermaid
+flowchart TD
+    indexed["Insert at arbitrary index"] --> locate["Locate node<br/>Traversal: O(n)"]
+    locate --> relinkIndexed["Relink nodes: O(1)"]
+    relinkIndexed --> indexedCost["Total: O(n)"]
+    positioned["Insert using positioned ListIterator"] --> cursor["Known cursor position"]
+    cursor --> relinkPositioned["Relink nodes: O(1)"]
+    relinkPositioned --> positionedCost["Total per insertion: O(1)"]
+```
 
 The ArrayList solution instead transforms repeated single-element operations into one bulk operation.
 
@@ -1411,7 +1443,7 @@ This is often more important than switching collection implementations.
 
 OpenJDK LinkedList uses doubly linked nodes conceptually similar to:
 
-```
+```java
 private static class Node<E> {
 
     E item;
@@ -1445,7 +1477,7 @@ Exact object sizes depend on JVM configuration, compressed references, object al
 
 ### **JMH benchmark example**
 
-```
+```java
 import org.openjdk.jmh.annotations.*;
 
 import java.util.ArrayList;
@@ -1529,11 +1561,6 @@ ArrayDeque uses a resizable array and avoids per-element linked-node allocation,
 
 # **Q017. How can ignoring RandomAccess turn a linear algorithm into a quadratic algorithm?**
 
-**Category:** List Internals and Gotchas\
-**Difficulty:** Advanced\
-**Interview type:** Algorithm Design / Performance / Marker Interface\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 RandomAccess is a marker interface used by list implementations to indicate that indexed access is generally efficient. ArrayList implements RandomAccess, whereas LinkedList does not.
@@ -1550,7 +1577,7 @@ The simplest solution for sequential processing is to use an Iterator or enhance
 
 Developers often assume the following loop is O(n) for every List implementation:
 
-```
+```java
 for (int i = 0; i < list.size(); i++) {
 
     process(list.get(i));
@@ -1561,7 +1588,7 @@ The loop executes n times, but the cost of each iteration depends on the concret
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.LinkedList;
 import java.util.List;
 
@@ -1618,7 +1645,7 @@ This is an algorithmic traversal count, not an execution-time measurement.
 
 ### **Solution A: Use sequential iteration**
 
-```
+```java
 import java.util.LinkedList;
 import java.util.List;
 
@@ -1658,7 +1685,7 @@ The traversal is now O(n) for both ArrayList and LinkedList.
 
 ### **Solution B: Select an algorithm based on access characteristics**
 
-```
+```java
 import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
@@ -1726,7 +1753,15 @@ This educational implementation requires a list supporting set. In production, u
 
 An iterator retains its current traversal position. Moving to the next LinkedList node does not require starting again from the beginning or end.
 
-\#chatgpt-mermaid-\_r_cml\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cml\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cml\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cml\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cml\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cml\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cml\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cml\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cml\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cml\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cml\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cml\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cml\_ p{margin:0;}#chatgpt-mermaid-\_r_cml\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cml\_ .label text,#chatgpt-mermaid-\_r_cml\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ .node rect,#chatgpt-mermaid-\_r_cml\_ .node circle,#chatgpt-mermaid-\_r_cml\_ .node ellipse,#chatgpt-mermaid-\_r_cml\_ .node polygon,#chatgpt-mermaid-\_r_cml\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .rough-node .label text,#chatgpt-mermaid-\_r_cml\_ .node .label text,#chatgpt-mermaid-\_r_cml\_ .image-shape .label,#chatgpt-mermaid-\_r_cml\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cml\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .rough-node .label,#chatgpt-mermaid-\_r_cml\_ .node .label,#chatgpt-mermaid-\_r_cml\_ .image-shape .label,#chatgpt-mermaid-\_r_cml\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cml\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cml\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cml\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cml\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cml\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cml\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cml\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cml\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cml\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cml\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cml\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cml\_ .icon-shape,#chatgpt-mermaid-\_r_cml\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cml\_ .icon-shape p,#chatgpt-mermaid-\_r_cml\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cml\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cml\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cml\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cml\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cml\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cml\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cml\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cml\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cml\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cml\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cml\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cml\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cml\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cml\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cml\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cml\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .node rect,#chatgpt-mermaid-\_r_cml\_ .node circle,#chatgpt-mermaid-\_r_cml\_ .node ellipse,#chatgpt-mermaid-\_r_cml\_ .node polygon,#chatgpt-mermaid-\_r_cml\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cml\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cml\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cml\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cml\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cml\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Process generic ListSequential traversalsufficient?Use Iterator or enhanced forImplements RandomAccess?Use indexed algorithmUse iterator-based algorithmConsider ArrayList copy forrepeated random accessYesNoYesNo
+```mermaid
+flowchart TD
+    process["Process generic List"] --> sequential{"Sequential traversal sufficient?"}
+    sequential -->|Yes| iterator["Use Iterator or enhanced for"]
+    sequential -->|No| randomAccess{"Implements RandomAccess?"}
+    randomAccess -->|Yes| indexed["Use indexed algorithm"]
+    randomAccess -->|No| alternate["Use iterator-based algorithm"]
+    alternate -.-> copy["Consider ArrayList copy for repeated random access"]
+```
 
 RandomAccess provides a performance hint, not a universal formal guarantee that every get operation has strict O(1) complexity.
 
@@ -1734,7 +1769,7 @@ RandomAccess provides a performance hint, not a universal formal guarantee that 
 
 Conceptually, LinkedList indexed lookup behaves like:
 
-```
+```java
 // Simplified OpenJDK-style representation
 
 Node<E> node(int index) {
@@ -1800,11 +1835,6 @@ No. It concerns indexed access characteristics, not insertion, removal, or mutat
 
 # **Q018. Why does copying a list not isolate its mutable elements?**
 
-**Category:** List Internals and Gotchas\
-**Difficulty:** Advanced\
-**Interview type:** Defensive Copying / Object Identity / Domain Design\
-**Java version:** Java 8+; records require Java 16+
-
 ## **1. Interview-style answer — 60 seconds**
 
 Creating a new ArrayList from an existing collection performs a shallow copy. The new list has independent structural storage, but its elements are references to the same objects as those in the original list.
@@ -1821,19 +1851,33 @@ To achieve stronger isolation, copy mutable elements explicitly or use immutable
 
 Developers often confuse independent collection storage with independent object ownership.
 
-```
+```java
 List<Customer> copy = new ArrayList<>(original);
 ```
 
 This copies references, not Customer objects.
 
-\#chatgpt-mermaid-\_r_cnc\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cnc\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cnc\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cnc\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cnc\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cnc\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cnc\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cnc\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cnc\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cnc\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cnc\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cnc\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cnc\_ p{margin:0;}#chatgpt-mermaid-\_r_cnc\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cnc\_ .label text,#chatgpt-mermaid-\_r_cnc\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ .node rect,#chatgpt-mermaid-\_r_cnc\_ .node circle,#chatgpt-mermaid-\_r_cnc\_ .node ellipse,#chatgpt-mermaid-\_r_cnc\_ .node polygon,#chatgpt-mermaid-\_r_cnc\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .rough-node .label text,#chatgpt-mermaid-\_r_cnc\_ .node .label text,#chatgpt-mermaid-\_r_cnc\_ .image-shape .label,#chatgpt-mermaid-\_r_cnc\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cnc\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .rough-node .label,#chatgpt-mermaid-\_r_cnc\_ .node .label,#chatgpt-mermaid-\_r_cnc\_ .image-shape .label,#chatgpt-mermaid-\_r_cnc\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cnc\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cnc\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cnc\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cnc\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cnc\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cnc\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cnc\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cnc\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cnc\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cnc\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cnc\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cnc\_ .icon-shape,#chatgpt-mermaid-\_r_cnc\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cnc\_ .icon-shape p,#chatgpt-mermaid-\_r_cnc\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cnc\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cnc\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cnc\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cnc\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cnc\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cnc\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cnc\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cnc\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cnc\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cnc\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cnc\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cnc\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cnc\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cnc\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cnc\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cnc\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .node rect,#chatgpt-mermaid-\_r_cnc\_ .node circle,#chatgpt-mermaid-\_r_cnc\_ .node ellipse,#chatgpt-mermaid-\_r_cnc\_ .node polygon,#chatgpt-mermaid-\_r_cnc\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cnc\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cnc\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cnc\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cnc\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cnc\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Original ArrayListReference slot 0Reference slot 1Copied ArrayListReference slot 0Reference slot 1Customer A: mutableCustomer B: mutable
+```mermaid
+flowchart LR
+    subgraph original["Original ArrayList"]
+        originalA["Reference slot 0"]
+        originalB["Reference slot 1"]
+    end
+    subgraph copied["Copied ArrayList"]
+        copiedA["Reference slot 0"]
+        copiedB["Reference slot 1"]
+    end
+    originalA --> customerA["Customer A: mutable"]
+    copiedA --> customerA
+    originalB --> customerB["Customer B: mutable"]
+    copiedB --> customerB
+```
 
 Both lists have different containers but share their element objects.
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -1897,7 +1941,7 @@ The list copy did not establish independent ownership of the mutable customer.
 
 ### **Solution A: Explicit element copying**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -1965,7 +2009,7 @@ For this particular Customer class, the copy constructor provides sufficient sta
 
 ### **Solution B: Prefer immutable value objects**
 
-```
+```java
 import java.util.ArrayList;
 import java.util.List;
 
@@ -2010,7 +2054,7 @@ The original object is not mutated. The copied list receives a new immutable val
 
 ### **Solution C: Defensive copying of nested collection components**
 
-```
+```java
 import java.util.List;
 
 public record CustomerSnapshot(
@@ -2034,7 +2078,15 @@ This example assumes non-null roles and non-null role elements.
 
 Explicit copying establishes independent mutable element instances. Immutable value objects eliminate shared-state mutation rather than duplicating objects unnecessarily.
 
-\#chatgpt-mermaid-\_r_coj\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_coj\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_coj\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_coj\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_coj\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_coj\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_coj\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_coj\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_coj\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_coj\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_coj\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_coj\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_coj\_ p{margin:0;}#chatgpt-mermaid-\_r_coj\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_coj\_ .label text,#chatgpt-mermaid-\_r_coj\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ .node rect,#chatgpt-mermaid-\_r_coj\_ .node circle,#chatgpt-mermaid-\_r_coj\_ .node ellipse,#chatgpt-mermaid-\_r_coj\_ .node polygon,#chatgpt-mermaid-\_r_coj\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .rough-node .label text,#chatgpt-mermaid-\_r_coj\_ .node .label text,#chatgpt-mermaid-\_r_coj\_ .image-shape .label,#chatgpt-mermaid-\_r_coj\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_coj\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .rough-node .label,#chatgpt-mermaid-\_r_coj\_ .node .label,#chatgpt-mermaid-\_r_coj\_ .image-shape .label,#chatgpt-mermaid-\_r_coj\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_coj\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_coj\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_coj\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_coj\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_coj\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_coj\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_coj\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_coj\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_coj\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_coj\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_coj\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_coj\_ .icon-shape,#chatgpt-mermaid-\_r_coj\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_coj\_ .icon-shape p,#chatgpt-mermaid-\_r_coj\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_coj\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_coj\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_coj\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_coj\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_coj\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_coj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_coj\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_coj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_coj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_coj\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_coj\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_coj\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_coj\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_coj\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_coj\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_coj\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .node rect,#chatgpt-mermaid-\_r_coj\_ .node circle,#chatgpt-mermaid-\_r_coj\_ .node ellipse,#chatgpt-mermaid-\_r_coj\_ .node polygon,#chatgpt-mermaid-\_r_coj\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_coj\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_coj\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_coj\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_coj\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_coj\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Original ListCustomer A: AliceDeep copied ListCustomer A copy: AliceModify copied customerCustomer A copy: BobOriginal remains Alice
+```mermaid
+flowchart TD
+    original["Original List"] --> alice["Customer A: Alice"]
+    original -->|Deep copy| copy["Deep copied List"]
+    copy --> copiedAlice["Customer A copy: Alice"]
+    copiedAlice --> modify["Modify copied customer"]
+    modify --> copiedBob["Customer A copy: Bob"]
+    alice --> unchanged["Original remains Alice"]
+```
 
 ### **Important distinction**
 
@@ -2042,7 +2094,7 @@ A Java record is not automatically deeply immutable.
 
 For example:
 
-```
+```java
 record UnsafeSnapshot(List<String> roles) {}
 ```
 
@@ -2072,7 +2124,7 @@ Copying a collection does not itself establish a happens-before relationship bet
 
 For example:
 
-```
+```java
 private List<CustomerSnapshot> current;
 ```
 
@@ -2080,7 +2132,7 @@ Assigning a newly created list to an ordinary shared field is not, by itself, a 
 
 A volatile reference can provide an explicit publication boundary:
 
-```
+```java
 private volatile List<CustomerSnapshot> current =
         List.of();
 
@@ -2121,11 +2173,6 @@ Not necessarily. The list structure may be unmodifiable, but concurrent access t
 
 # **Q019. Why can equal objects become separate HashMap keys?**
 
-**Category:** HashMap, Hashing and Map Internals\
-**Difficulty:** Intermediate\
-**Interview type:** Equality Contract / Debugging / Hashing Internals\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 HashMap uses both hashCode and equals to identify keys. It first computes a hash and locates a candidate bucket, then compares matching candidate keys using reference identity or equals.
@@ -2156,7 +2203,7 @@ Different objects may legitimately have the same hash code.
 
 The following example deliberately violates the equals/hashCode contract.
 
-```
+```java
 import java.util.HashMap;
 import java.util.Map;
 
@@ -2247,7 +2294,7 @@ Because the key class violates the Object contract, normal map equality semantic
 
 ### **Solution A: Consistent equals and hashCode**
 
-```
+```java
 import java.util.HashMap;
 import java.util.Map;
 
@@ -2321,7 +2368,7 @@ Lookup: Bob
 
 ### **Solution B: Use an immutable record key**
 
-```
+```java
 import java.util.HashMap;
 import java.util.Map;
 
@@ -2378,7 +2425,21 @@ A consistent hashCode ensures that logically equal keys have the same hash and t
 
 HashMap can then identify an existing mapping using key equality and replace its value instead of inserting a separate logical key.
 
-\#chatgpt-mermaid-\_r_cq4\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_cq4\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cq4\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_cq4\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_cq4\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_cq4\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_cq4\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_cq4\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_cq4\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_cq4\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cq4\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cq4\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_cq4\_ p{margin:0;}#chatgpt-mermaid-\_r_cq4\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_cq4\_ .label text,#chatgpt-mermaid-\_r_cq4\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ .node rect,#chatgpt-mermaid-\_r_cq4\_ .node circle,#chatgpt-mermaid-\_r_cq4\_ .node ellipse,#chatgpt-mermaid-\_r_cq4\_ .node polygon,#chatgpt-mermaid-\_r_cq4\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .rough-node .label text,#chatgpt-mermaid-\_r_cq4\_ .node .label text,#chatgpt-mermaid-\_r_cq4\_ .image-shape .label,#chatgpt-mermaid-\_r_cq4\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_cq4\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .rough-node .label,#chatgpt-mermaid-\_r_cq4\_ .node .label,#chatgpt-mermaid-\_r_cq4\_ .image-shape .label,#chatgpt-mermaid-\_r_cq4\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_cq4\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_cq4\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cq4\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_cq4\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_cq4\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cq4\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cq4\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cq4\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_cq4\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_cq4\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_cq4\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_cq4\_ .icon-shape,#chatgpt-mermaid-\_r_cq4\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_cq4\_ .icon-shape p,#chatgpt-mermaid-\_r_cq4\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_cq4\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_cq4\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_cq4\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_cq4\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_cq4\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_cq4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_cq4\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_cq4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_cq4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cq4\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_cq4\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_cq4\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cq4\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_cq4\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_cq4\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_cq4\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .node rect,#chatgpt-mermaid-\_r_cq4\_ .node circle,#chatgpt-mermaid-\_r_cq4\_ .node ellipse,#chatgpt-mermaid-\_r_cq4\_ .node polygon,#chatgpt-mermaid-\_r_cq4\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_cq4\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_cq4\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_cq4\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_cq4\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_cq4\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}put(key, value)Calculate key hashCalculate bucket indexBucket empty?Insert new mappingMatching stored hash?Inspect next candidateSame reference or equals?Replace existing valueMore candidates?YesNoNoYesYesNoYesNo
+```mermaid
+flowchart TD
+    put["put(key, value)"] --> hash["Calculate key hash"]
+    hash --> index["Calculate bucket index"]
+    index --> empty{"Bucket empty?"}
+    empty -->|Yes| insert["Insert new mapping"]
+    empty -->|No| matchingHash{"Matching stored hash?"}
+    matchingHash -->|Yes| matchingKey{"Same reference or equals?"}
+    matchingHash -->|No| more{"More candidates?"}
+    matchingKey -->|Yes| replace["Replace existing value"]
+    matchingKey -->|No| more
+    more -->|Yes| nextCandidate["Inspect next candidate"]
+    nextCandidate --> matchingHash
+    more -->|No| insert
+```
 
 This is a simplified conceptual flow for hash-based candidate matching. Tree-bin traversal and resizing details are omitted.
 
@@ -2396,7 +2457,7 @@ The second put replaces the existing value.
 
 OpenJDK HashMap uses a hash-spreading operation conceptually equivalent to:
 
-```
+```java
 static int hash(Object key) {
 
     int h;
@@ -2409,13 +2470,13 @@ static int hash(Object key) {
 
 For a table with power-of-two capacity:
 
-```
+```java
 int index = (table.length - 1) & hash;
 ```
 
 Candidate matching is conceptually:
 
-```
+```java
 node.hash == hash
         && (
             node.key == key
@@ -2461,7 +2522,7 @@ Treeification does not establish a universal logarithmic worst-case lookup guara
 
 ### **JUnit 5 regression test**
 
-```
+```java
 import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
@@ -2517,11 +2578,6 @@ It can satisfy the equals/hashCode correctness contract because equal objects re
 
 # **Q020. Why can a HashMap key become unreachable after mutation?**
 
-**Category:** HashMap, Hashing and Map Internals\
-**Difficulty:** Intermediate\
-**Interview type:** Production Debugging / Mutable Keys / Internal Implementation\
-**Java version:** Java 8+
-
 ## **1. Interview-style answer — 60 seconds**
 
 HashMap determines a key's storage location using its hash code when the mapping is inserted. OpenJDK also stores the calculated hash in the internal node.
@@ -2544,7 +2600,7 @@ The Map API explicitly warns against modifying keys in a manner that affects equ
 
 ## **3. Problematic Java code**
 
-```
+```java
 import java.util.HashMap;
 import java.util.Map;
 
@@ -2732,7 +2788,7 @@ Try IDs 2, 17, and 33. IDs 17 and 33 select the original bucket but still fail t
 
 ### **Solution A: Immutable key and mutable business data**
 
-```
+```java
 import java.util.HashMap;
 import java.util.Map;
 
@@ -2796,7 +2852,7 @@ Mutable business attributes belong in the value when they are not part of the ke
 
 ### **Solution B: Explicit rekeying with conflict validation**
 
-```
+```java
 import java.util.HashMap;
 import java.util.Map;
 import java.util.NoSuchElementException;
@@ -2877,7 +2933,24 @@ Immutable keys preserve the relationship between:
 - The stored node hash.
 - Its bucket selection.
 
-HashMapMutable KeyCallerHashMapMutable KeyCaller#chatgpt-mermaid-\_r_ct5\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_ct5\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ct5\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ct5\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_ct5\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ct5\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_ct5\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_ct5\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_ct5\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_ct5\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_ct5\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_ct5\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_ct5\_ p{margin:0;}#chatgpt-mermaid-\_r_ct5\_ .actor{stroke:rgb(31, 78, 148);fill:rgb(26, 40, 61);stroke-width:1;}#chatgpt-mermaid-\_r_ct5\_ rect.actor.outer-path[data-look="neo"]{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ rect.note[data-look="neo"]{stroke:rgb(58, 132, 63);fill:rgba(255, 255, 255, 0.03137254901960784);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ text.actor>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_ct5\_ .actor-line{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ .innerArc{stroke-width:1.5;stroke-dasharray:none;}#chatgpt-mermaid-\_r_ct5\_ .messageLine0{stroke-width:1.5;stroke-dasharray:none;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ .messageLine1{stroke-width:1.5;stroke-dasharray:2,2;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ [id$="-arrowhead"] path{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ .sequenceNumber{fill:rgba(0, 0, 0, 0.4980392157);}#chatgpt-mermaid-\_r_ct5\_ [id$="-sequencenumber"]{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ [id$="-crosshead"] path{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ct5\_ .messageText{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_ct5\_ .labelBox{stroke:rgba(255, 255, 255, 0.082);fill:rgba(24, 24, 24, 1);filter:none;}#chatgpt-mermaid-\_r_ct5\_ .labelText,#chatgpt-mermaid-\_r_ct5\_ .labelText>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_ct5\_ .loopText,#chatgpt-mermaid-\_r_ct5\_ .loopText>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_ct5\_ .sectionTitle,#chatgpt-mermaid-\_r_ct5\_ .sectionTitle>tspan{fill:rgb(255, 255, 255);stroke:none;}#chatgpt-mermaid-\_r_ct5\_ .loopLine{stroke-width:2px;stroke-dasharray:2,2;stroke:rgba(255, 255, 255, 0.082);fill:rgba(255, 255, 255, 0.082);}#chatgpt-mermaid-\_r_ct5\_ .note{stroke:rgb(58, 132, 63);fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_ct5\_ .noteText,#chatgpt-mermaid-\_r_ct5\_ .noteText>tspan{fill:rgb(255, 255, 255);stroke:none;font-weight:normal;}#chatgpt-mermaid-\_r_ct5\_ .activation0{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:hsla(0, 0%, 90%, 0.03137254901960784);}#chatgpt-mermaid-\_r_ct5\_ .activation1{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:hsla(0, 0%, 90%, 0.03137254901960784);}#chatgpt-mermaid-\_r_ct5\_ .activation2{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:hsla(0, 0%, 90%, 0.03137254901960784);}#chatgpt-mermaid-\_r_ct5\_ .actorPopupMenu{position:absolute;}#chatgpt-mermaid-\_r_ct5\_ .actorPopupMenuPanel{position:absolute;fill:rgb(26, 40, 61);box-shadow:0px 8px 16px 0px rgba(0,0,0,0.2);filter:drop-shadow(3px 5px 2px rgb(0 0 0 / 0.4));}#chatgpt-mermaid-\_r_ct5\_ .actor-man circle,#chatgpt-mermaid-\_r_ct5\_ line{fill:rgb(26, 40, 61);stroke-width:2px;}#chatgpt-mermaid-\_r_ct5\_ g rect.rect{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_ct5\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_ct5\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_ct5\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_ct5\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_ct5\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_ct5\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ct5\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Store hash 1 in bucket 1Search bucket 2Original mapping remains storedCreate key with ID 1put(key, Alice)hashCode()1Change ID to 2get(key)hashCode()2null
+```mermaid
+sequenceDiagram
+    participant Caller
+    participant Key as Mutable Key
+    participant Map as HashMap
+    Caller->>Key: Create key with ID 1
+    Caller->>Map: put(key, Alice)
+    Map->>Key: hashCode()
+    Key-->>Map: 1
+    Note over Map: Store hash 1 in bucket 1
+    Caller->>Key: Change ID to 2
+    Caller->>Map: get(key)
+    Map->>Key: hashCode()
+    Key-->>Map: 2
+    Note over Map: Search bucket 2
+    Map-->>Caller: null
+    Note over Map: Original mapping remains stored
+```
 
 The immutable-key approach prevents the inconsistency from occurring.
 
@@ -2887,7 +2960,7 @@ Explicit rekeying changes the mapping through normal Map operations instead of c
 
 OpenJDK HashMap stores entries in nodes conceptually represented as:
 
-```
+```java
 static class Node<K, V>
         implements Map.Entry<K, V> {
 
@@ -2903,7 +2976,7 @@ static class Node<K, V>
 
 A critical distinction:
 
-```
+```java
 final K key;
 ```
 
@@ -3038,7 +3111,26 @@ Complexities describe standard OpenJDK implementations, with constant-time eleme
 
 ## **4. Collection selection decision tree**
 
-\#chatgpt-mermaid-\_r_ctm\_{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;fill:rgb(255, 255, 255);}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#chatgpt-mermaid-\_r_ctm\_ .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ctm\_ .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#chatgpt-mermaid-\_r_ctm\_ .error-icon{fill:rgba(255, 255, 255, 0.03137254901960784);}#chatgpt-mermaid-\_r_ctm\_ .error-text{fill:rgb(255, 255, 255);stroke:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ .edge-thickness-normal{stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .edge-thickness-thick{stroke-width:3.5px;}#chatgpt-mermaid-\_r_ctm\_ .edge-pattern-solid{stroke-dasharray:0;}#chatgpt-mermaid-\_r_ctm\_ .edge-thickness-invisible{stroke-width:0;fill:none;}#chatgpt-mermaid-\_r_ctm\_ .edge-pattern-dashed{stroke-dasharray:3;}#chatgpt-mermaid-\_r_ctm\_ .edge-pattern-dotted{stroke-dasharray:2;}#chatgpt-mermaid-\_r_ctm\_ .marker{fill:rgba(255, 255, 255, 0.4980392156862745);stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ctm\_ .marker.cross{stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ctm\_ svg{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:14px;}#chatgpt-mermaid-\_r_ctm\_ p{margin:0;}#chatgpt-mermaid-\_r_ctm\_ .label{font-family:-apple-system,"system-ui","Segoe UI",sans-serif;color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ .cluster-label text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ .cluster-label span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ .cluster-label span p{background-color:transparent;}#chatgpt-mermaid-\_r_ctm\_ .label text,#chatgpt-mermaid-\_r_ctm\_ span{fill:rgb(255, 255, 255);color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ .node rect,#chatgpt-mermaid-\_r_ctm\_ .node circle,#chatgpt-mermaid-\_r_ctm\_ .node ellipse,#chatgpt-mermaid-\_r_ctm\_ .node polygon,#chatgpt-mermaid-\_r_ctm\_ .node path{fill:rgb(26, 40, 61);stroke:rgb(31, 78, 148);stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .rough-node .label text,#chatgpt-mermaid-\_r_ctm\_ .node .label text,#chatgpt-mermaid-\_r_ctm\_ .image-shape .label,#chatgpt-mermaid-\_r_ctm\_ .icon-shape .label{text-anchor:middle;}#chatgpt-mermaid-\_r_ctm\_ .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .rough-node .label,#chatgpt-mermaid-\_r_ctm\_ .node .label,#chatgpt-mermaid-\_r_ctm\_ .image-shape .label,#chatgpt-mermaid-\_r_ctm\_ .icon-shape .label{text-align:center;}#chatgpt-mermaid-\_r_ctm\_ .node.clickable{cursor:pointer;}#chatgpt-mermaid-\_r_ctm\_ .root .anchor path{fill:rgba(255, 255, 255, 0.4980392156862745)!important;stroke-width:0;stroke:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ctm\_ .arrowheadPath{fill:rgba(255, 255, 255, 0.4980392156862745);}#chatgpt-mermaid-\_r_ctm\_ .edgePath .path{stroke:rgba(255, 255, 255, 0.4980392156862745);stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .flowchart-link{stroke:rgba(255, 255, 255, 0.4980392156862745);fill:none;}#chatgpt-mermaid-\_r_ctm\_ .edgeLabel{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_ctm\_ .edgeLabel p{background-color:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ctm\_ .edgeLabel rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ctm\_ .labelBkg{background-color:rgba(24, 24, 24, 0.5);}#chatgpt-mermaid-\_r_ctm\_ .cluster rect{fill:rgba(255, 255, 255, 0.03137254901960784);stroke:rgba(255, 255, 255, 0.082);stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .cluster text{fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ .cluster span{color:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:-apple-system,"system-ui","Segoe UI",sans-serif;font-size:12px;background:rgba(255, 255, 255, 0.03137254901960784);border:1px solid rgba(255, 255, 255, 0.082);border-radius:2px;pointer-events:none;z-index:100;}#chatgpt-mermaid-\_r_ctm\_ .flowchartTitleText{text-anchor:middle;font-size:18px;fill:rgb(255, 255, 255);}#chatgpt-mermaid-\_r_ctm\_ rect.text{fill:none;stroke-width:0;}#chatgpt-mermaid-\_r_ctm\_ .icon-shape,#chatgpt-mermaid-\_r_ctm\_ .image-shape{background-color:rgba(24, 24, 24, 1);text-align:center;}#chatgpt-mermaid-\_r_ctm\_ .icon-shape p,#chatgpt-mermaid-\_r_ctm\_ .image-shape p{background-color:rgba(24, 24, 24, 1);padding:2px;}#chatgpt-mermaid-\_r_ctm\_ .icon-shape .label rect,#chatgpt-mermaid-\_r_ctm\_ .image-shape .label rect{opacity:0.5;background-color:rgba(24, 24, 24, 1);fill:rgba(24, 24, 24, 1);}#chatgpt-mermaid-\_r_ctm\_ .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#chatgpt-mermaid-\_r_ctm\_ .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#chatgpt-mermaid-\_r_ctm\_ .node .neo-node{stroke:rgb(31, 78, 148);}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node rect,#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].cluster rect,#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node polygon{stroke:url(#chatgpt-mermaid-\_r_ctm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].swimlane.cluster rect{filter:none;}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node path{stroke:url(#chatgpt-mermaid-\_r_ctm\_-gradient);stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node .neo-line path{stroke:rgb(31, 78, 148);filter:none;}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node circle{stroke:url(#chatgpt-mermaid-\_r_ctm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].node circle .state-start{fill:#000000;}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].icon-shape .icon{fill:url(#chatgpt-mermaid-\_r_ctm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ctm\_ [data-look="neo"].icon-shape .icon-neo path{stroke:url(#chatgpt-mermaid-\_r_ctm\_-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#chatgpt-mermaid-\_r_ctm\_ .node text{font-size:14px;font-weight:600;letter-spacing:normal;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_ctm\_ .edgeLabels text{font-size:13px;font-weight:600;letter-spacing:-0.08px;fill:rgb(232, 232, 232);}#chatgpt-mermaid-\_r_ctm\_ .node tspan[font-weight="normal"],#chatgpt-mermaid-\_r_ctm\_ .edgeLabels tspan[font-weight="normal"]{font-weight:600;}#chatgpt-mermaid-\_r_ctm\_ .edgeLabel .label rect{opacity:1;rx:13px;ry:13px;fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .node rect,#chatgpt-mermaid-\_r_ctm\_ .node circle,#chatgpt-mermaid-\_r_ctm\_ .node ellipse,#chatgpt-mermaid-\_r_ctm\_ .node polygon,#chatgpt-mermaid-\_r_ctm\_ .node path{fill:rgb(24, 24, 24);stroke:rgba(255, 255, 255, 0.1);stroke-width:1px;}#chatgpt-mermaid-\_r_ctm\_ .node rect{rx:16px;ry:16px;}#chatgpt-mermaid-\_r_ctm\_ .mermaid-decision .label-container{fill:rgb(19, 19, 19);stroke:rgb(47, 47, 47);stroke-dasharray:2,2;}#chatgpt-mermaid-\_r_ctm\_ .edgePaths .flowchart-link{stroke:rgba(255, 255, 255, 0.498);stroke-width:1px;stroke-linecap:round;stroke-linejoin:round;}#chatgpt-mermaid-\_r_ctm\_ .marker{fill:rgba(255, 255, 255, 0.498);stroke:rgba(255, 255, 255, 0.498);}#chatgpt-mermaid-\_r_ctm\_ :root{--mermaid-font-family:-apple-system,"system-ui","Segoe UI",sans-serif;}Select collectionNeed key-value associations?Concurrent access?ConcurrentHashMapSorted keys required?TreeMapHashMapUnique elements required?Sorted elements required?TreeSetHashSet or LinkedHashSetQueue or stack workload?ArrayDequeUnmodifiable snapshotrequired?List.copyOfRepeated positioned iteratoredits?Consider LinkedListArrayListYesYesNoYesNoNoYesYesNoNoYesNoYesNoYesNo
+```mermaid
+flowchart TD
+    start["Select collection"] --> associations{"Need key-value associations?"}
+    associations -->|Yes| concurrent{"Concurrent access?"}
+    concurrent -->|Yes| concurrentMap["ConcurrentHashMap"]
+    concurrent -->|No| sortedKeys{"Sorted keys required?"}
+    sortedKeys -->|Yes| treeMap["TreeMap"]
+    sortedKeys -->|No| hashMap["HashMap"]
+    associations -->|No| unique{"Unique elements required?"}
+    unique -->|Yes| sortedElements{"Sorted elements required?"}
+    sortedElements -->|Yes| treeSet["TreeSet"]
+    sortedElements -->|No| hashSet["HashSet or LinkedHashSet"]
+    unique -->|No| queue{"Queue or stack workload?"}
+    queue -->|Yes| deque["ArrayDeque"]
+    queue -->|No| snapshot{"Unmodifiable snapshot required?"}
+    snapshot -->|Yes| immutableList["List.copyOf"]
+    snapshot -->|No| edits{"Repeated positioned iterator edits?"}
+    edits -->|Yes| linkedList["Consider LinkedList"]
+    edits -->|No| arrayList["ArrayList"]
+```
 
 This decision tree is a starting point. Null handling, ordering, concurrency, capacity limits, ownership, and workload characteristics must still be evaluated.
 
